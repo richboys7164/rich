@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Casino Mastery Academy"
+description = "A luxury casino education landing site that teaches players how to master casino games and strategies. Features interactive game demos, step-by-step strategy guides, recommended casino platforms (Rainbet, Stake, BC.Game), and a Telegram community. Designed for beginners to advanced players who want to learn to play smarter, safer, and more profitably."
+version = "1.0.0"
+id = "artifacts/casino-academy"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18275
+
+[services.development]
+run = "pnpm --filter @workspace/casino-academy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/casino-academy", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/casino-academy/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18275"
+BASE_PATH = "/"
